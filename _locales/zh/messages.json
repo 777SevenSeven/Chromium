@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "防止网站阻止 DevTools 和其他开发者工具。"
+  },
+  "defaultTitle": {
+    "message": "启用/禁用 DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "此网站的恢复已激活"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "最近尝试:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "恢复已禁用。<br>在上方启用它以监控并防止此网站上的阻止行为。"
+  },
+  "popupEmptyLogWaiting": {
+    "message": "等待第一次阻止尝试..."
+  },
+  "popupRefreshWarning": {
+    "message": "刷新页面 (F5) 以恢复网站的原始行为。"
+  },
+  "eventContextMenu": {
+    "message": "阻止右键单击的尝试已被拒绝"
+  },
+  "eventKeyDown": {
+    "message": "阻止 F12 的尝试已被拒绝"
+  },
+  "eventCopy": {
+    "message": "阻止复制的尝试已被拒绝"
+  },
+  "eventGeneric": {
+    "message": "阻止尝试已被拒绝 ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "事件: contextmenu\n拦截的方法: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "事件: keydown (F12 / Ctrl+Shift+I)\n拦截的方法: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "事件: $EVENT$\n已拦截: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

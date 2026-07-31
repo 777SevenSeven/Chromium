@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "يمنع مواقع الويب من حظر DevTools وأدوات المطور الأخرى."
+  },
+  "defaultTitle": {
+    "message": "تمكين/تعطيل DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "الاستعادة نشطة على هذا الموقع"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "المحاولات الأخيرة:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "الاستعادة معطلة.<br>قم بتشغيلها أعلاه لمراقبة ومنع الحظر على هذا الموقع."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "في انتظار أول محاولة حظر..."
+  },
+  "popupRefreshWarning": {
+    "message": "قم بتحديث الصفحة (F5) لاستعادة السلوك الأصلي للموقع."
+  },
+  "eventContextMenu": {
+    "message": "تم رفض محاولة حظر النقر بزر الماوس الأيمن"
+  },
+  "eventKeyDown": {
+    "message": "تم رفض محاولة حظر F12"
+  },
+  "eventCopy": {
+    "message": "تم رفض محاولة حظر النسخ"
+  },
+  "eventGeneric": {
+    "message": "تم رفض محاولة الحظر ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "الحدث: contextmenu\nالطريقة المعترضة: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "الحدث: keydown (F12 / Ctrl+Shift+I)\nالطريقة المعترضة: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "الحدث: $EVENT$\nتم الاعتراض: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

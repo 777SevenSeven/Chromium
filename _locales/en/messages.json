@@ -1,14 +1,69 @@
 {
   "extensionDescription": {
-    "message": "Prevents websites from blocking DevTools and developer tools."
+    "message": "Prevents websites from blocking DevTools and other developer tools."
   },
   "defaultTitle": {
     "message": "Enable/Disable DevTools Enabler"
   },
   "titleActive": {
-    "message": "DevTools Enabler: ENABLED (Click to disable)"
+    "message": "Restoration active on this site"
   },
   "titleInactive": {
-    "message": "DevTools Enabler: DISABLED (Click to enable)"
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "Recent attempts:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "Restoration is disabled.<br>Turn it ON above to monitor and prevent blocks on this site."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "Waiting for the first block attempt..."
+  },
+  "popupRefreshWarning": {
+    "message": "Refresh the page (F5) to restore the site's original behavior."
+  },
+  "eventContextMenu": {
+    "message": "Attempt to block right-click rejected"
+  },
+  "eventKeyDown": {
+    "message": "Attempt to block F12 rejected"
+  },
+  "eventCopy": {
+    "message": "Attempt to block copy rejected"
+  },
+  "eventGeneric": {
+    "message": "Attempt to block rejected ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "Event: contextmenu\nIntercepted method: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "Event: keydown (F12 / Ctrl+Shift+I)\nIntercepted method: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "Event: $EVENT$\nIntercepted: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -6,9 +6,64 @@
     "message": "Ativar/Desativar DevTools Enabler"
   },
   "titleActive": {
-    "message": "DevTools Enabler: ATIVADO (Clique para desativar)"
+    "message": "Restauração ativa neste site"
   },
   "titleInactive": {
-    "message": "DevTools Enabler: DESATIVADO (Clique para ativar)"
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "Tentativas recentes:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "A restauração está desativada.<br>Ative no topo para monitorar e impedir bloqueios neste site."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "Aguardando a primeira tentativa de bloqueio..."
+  },
+  "popupRefreshWarning": {
+    "message": "Atualize a página (F5) para restaurar o comportamento original do site."
+  },
+  "eventContextMenu": {
+    "message": "Tentativa de bloquear clique direito recusada"
+  },
+  "eventKeyDown": {
+    "message": "Tentativa de bloquear F12 recusada"
+  },
+  "eventCopy": {
+    "message": "Tentativa de bloquear cópia recusada"
+  },
+  "eventGeneric": {
+    "message": "Tentativa de bloqueio recusada ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "Evento: contextmenu\nMétodo interceptado: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "Evento: keydown (F12 / Ctrl+Shift+I)\nMétodo interceptado: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "Evento: $EVENT$\nInterceptado: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
   }
 }

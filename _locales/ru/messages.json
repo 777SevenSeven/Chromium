@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "Предотвращает блокировку DevTools и других инструментов разработчика веб-сайтами."
+  },
+  "defaultTitle": {
+    "message": "Включить/Отключить DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "Восстановление активно на этом сайте"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "Недавние попытки:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "Восстановление отключено.<br>Включите его выше, чтобы отслеживать и предотвращать блокировки на этом сайте."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "Ожидание первой попытки блокировки..."
+  },
+  "popupRefreshWarning": {
+    "message": "Обновите страницу (F5), чтобы восстановить исходное поведение сайта."
+  },
+  "eventContextMenu": {
+    "message": "Попытка заблокировать правый клик отклонена"
+  },
+  "eventKeyDown": {
+    "message": "Попытка заблокировать F12 отклонена"
+  },
+  "eventCopy": {
+    "message": "Попытка заблокировать копирование отклонена"
+  },
+  "eventGeneric": {
+    "message": "Попытка блокировки отклонена ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "Событие: contextmenu\nПерехваченный метод: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "Событие: keydown (F12 / Ctrl+Shift+I)\nПерехваченный метод: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "Событие: $EVENT$\nПерехвачено: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

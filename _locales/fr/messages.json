@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "Empêche les sites Web de bloquer DevTools et d'autres outils de développement."
+  },
+  "defaultTitle": {
+    "message": "Activer/Désactiver DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "Restauration active sur ce site"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "Tentatives récentes :"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "La restauration est désactivée.<br>Activez-la ci-dessus pour surveiller et empêcher les blocages sur ce site."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "En attente de la première tentative de blocage..."
+  },
+  "popupRefreshWarning": {
+    "message": "Actualisez la page (F5) pour restaurer le comportement d'origine du site."
+  },
+  "eventContextMenu": {
+    "message": "Tentative de bloquer le clic droit rejetée"
+  },
+  "eventKeyDown": {
+    "message": "Tentative de bloquer F12 rejetée"
+  },
+  "eventCopy": {
+    "message": "Tentative de bloquer la copie rejetée"
+  },
+  "eventGeneric": {
+    "message": "Tentative de blocage rejetée ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "Événement : contextmenu\nMéthode interceptée : event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "Événement : keydown (F12 / Ctrl+Shift+I)\nMéthode interceptée : event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "Événement : $EVENT$\nIntercepté : preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

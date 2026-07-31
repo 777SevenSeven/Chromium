@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "ウェブサイトが DevTools やその他の開発者ツールをブロックするのを防ぎます。"
+  },
+  "defaultTitle": {
+    "message": "DevTools Enabler を有効/無効にする"
+  },
+  "titleActive": {
+    "message": "このサイトで復元がアクティブです"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "最近の試み:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "復元は無効になっています。<br>このサイトでのブロックを監視し防止するには、上で ON にしてください。"
+  },
+  "popupEmptyLogWaiting": {
+    "message": "最初のブロック試行を待っています..."
+  },
+  "popupRefreshWarning": {
+    "message": "サイトの元の動作を復元するには、ページを更新 (F5) してください。"
+  },
+  "eventContextMenu": {
+    "message": "右クリックをブロックする試みを拒否しました"
+  },
+  "eventKeyDown": {
+    "message": "F12 をブロックする試みを拒否しました"
+  },
+  "eventCopy": {
+    "message": "コピーをブロックする試みを拒否しました"
+  },
+  "eventGeneric": {
+    "message": "ブロックの試みを拒否しました ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "イベント: contextmenu\n傍受されたメソッド: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "イベント: keydown (F12 / Ctrl+Shift+I)\n傍受されたメソッド: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "イベント: $EVENT$\n傍受されました: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

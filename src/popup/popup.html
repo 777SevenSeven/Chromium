@@ -7,17 +7,17 @@
 </head>
 <body>
   <header class="popup-header">
-    <h1>DevTools Enabler</h1>
-    <button id="toggle-site-btn" class="toggle off">OFF</button>
+    <h1 data-i18n="appName">DevTools Enabler</h1>
+    <button id="toggle-site-btn" class="toggle off" data-i18n="popupToggleOff">OFF</button>
   </header>
   
   <div class="main-container">
     <div class="domain" id="domain-name">...</div>
 
     <div class="log-container">
-      <div class="log-title">Tentativas recentes:</div>
+      <div class="log-title" data-i18n="popupLogTitle">Tentativas recentes:</div>
       <div id="activity-log">
-        <div class="empty-log">Nenhum bloqueio detectado.</div>
+        <div class="empty-log" data-i18n="popupEmptyLogWaiting">Aguardando a primeira tentativa de bloqueio...</div>
       </div>
     </div>
   </div>

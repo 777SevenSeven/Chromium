@@ -1,4 +1,12 @@
 document.addEventListener('DOMContentLoaded', async () => {
+  // Inicializa i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = chrome.i18n.getMessage(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    el.innerHTML = chrome.i18n.getMessage(el.getAttribute('data-i18n-html'));
+  });
+
   const domainName = document.getElementById('domain-name');
   const activityLog = document.getElementById('activity-log');
 
@@ -18,16 +26,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function getHumanLabel(eventName) {
-    if (eventName === 'contextmenu') return "Tentativa de bloquear clique direito recusada";
-    if (eventName === 'keydown') return "Tentativa de bloquear F12 recusada";
-    if (['selectstart', 'copy', 'paste'].includes(eventName)) return "Tentativa de bloquear cópia recusada";
-    return `Tentativa de bloqueio recusada (${eventName})`;
+    if (eventName === 'contextmenu') return chrome.i18n.getMessage("eventContextMenu");
+    if (eventName === 'keydown') return chrome.i18n.getMessage("eventKeyDown");
+    if (['selectstart', 'copy', 'paste'].includes(eventName)) return chrome.i18n.getMessage("eventCopy");
+    return chrome.i18n.getMessage("eventGeneric", [eventName]);
   }
 
   function getTechnicalTooltip(eventName) {
-    if (eventName === 'contextmenu') return "Evento: contextmenu\nMétodo interceptado: event.preventDefault()";
-    if (eventName === 'keydown') return "Evento: keydown (F12 / Ctrl+Shift+I)\nMétodo interceptado: event.preventDefault()";
-    return `Evento: ${eventName}\nInterceptado: preventDefault()`;
+    if (eventName === 'contextmenu') return chrome.i18n.getMessage("tooltipContextMenu");
+    if (eventName === 'keydown') return chrome.i18n.getMessage("tooltipKeyDown");
+    return chrome.i18n.getMessage("tooltipGeneric", [eventName]);
   }
 
   // Pega a aba atual
@@ -37,7 +45,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     currentTabId = tab.id;
     
     try {
-      // Normaliza removendo www.
       currentHostname = new URL(tab.url).hostname.replace(/^www\./, "");
     } catch(e) {}
     
@@ -52,24 +59,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     toggleBtn.addEventListener('click', async () => {
       const isCurrentlyEnabled = toggleBtn.classList.contains('on');
       const newState = !isCurrentlyEnabled;
-      
-      // Onboarding check if turning ON
-      if (newState) {
-        const data = await chrome.storage.local.get('hasCompletedOnboarding');
-        if (!data.hasCompletedOnboarding) {
-          chrome.tabs.create({ url: chrome.runtime.getURL(`src/onboarding/onboarding.html?tabId=${currentTabId}&hostname=${currentHostname}`) });
-          window.close();
-          return;
-        }
-      }
 
-      // Envia TOGGLE pro background
       toggleBtn.disabled = true;
       chrome.runtime.sendMessage({ action: "TOGGLE_SITE", tabId: currentTabId, hostname: currentHostname, enabled: newState }, () => {
         if (newState) {
-          window.close(); // Se ativou, injeta e o usuário pode continuar usando
+          window.close();
         } else {
-          // Se desativou, atualiza a UI localmente para mostrar o aviso
           updateUI(false, null, true);
           toggleBtn.disabled = false;
         }
@@ -79,16 +74,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function updateUI(isEnabled, logs, showRefreshWarning = false) {
     const statusWarn = document.getElementById('status-warn');
-    if (statusWarn) statusWarn.remove(); // Remove aviso antigo se houver
+    if (statusWarn) statusWarn.remove();
 
     const toggleBtn = document.getElementById('toggle-site-btn');
 
     if (isEnabled) {
-      toggleBtn.textContent = "ON";
+      toggleBtn.textContent = chrome.i18n.getMessage("popupToggleOn");
       toggleBtn.classList.add('on');
       toggleBtn.classList.remove('off');
     } else {
-      toggleBtn.textContent = "OFF";
+      toggleBtn.textContent = chrome.i18n.getMessage("popupToggleOff");
       toggleBtn.classList.add('off');
       toggleBtn.classList.remove('on');
 
@@ -98,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         warn.style.fontSize = '11px';
         warn.style.color = '#94a3b8';
         warn.style.marginTop = '8px';
-        warn.textContent = "Atualize a página (F5) para restaurar o comportamento original do site.";
+        warn.textContent = chrome.i18n.getMessage("popupRefreshWarning");
         document.querySelector('.domain').appendChild(warn);
       }
     }
@@ -108,14 +103,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     if (!isEnabled) {
       if (logTitle) logTitle.style.display = 'none';
-      activityLog.innerHTML = '<div class="empty-log" style="line-height: 1.5; margin-top: 8px;">A restauração está desativada.<br>Ative no topo para monitorar e impedir bloqueios neste site.</div>';
+      const emptyDiv = document.createElement('div');
+      emptyDiv.className = 'empty-log';
+      emptyDiv.style.lineHeight = '1.5';
+      emptyDiv.style.marginTop = '8px';
+      emptyDiv.innerHTML = chrome.i18n.getMessage("popupEmptyLogDisabled");
+      activityLog.appendChild(emptyDiv);
       return;
     }
 
     if (logTitle) logTitle.style.display = 'block';
 
     if (!logs || logs.length === 0) {
-      activityLog.innerHTML = '<div class="empty-log">Aguardando a primeira tentativa de bloqueio...</div>';
+      const emptyDiv = document.createElement('div');
+      emptyDiv.className = 'empty-log';
+      emptyDiv.textContent = chrome.i18n.getMessage("popupEmptyLogWaiting");
+      activityLog.appendChild(emptyDiv);
       return;
     }
 

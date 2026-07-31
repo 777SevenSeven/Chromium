@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "Verhindert, dass Websites DevTools und andere Entwicklertools blockieren."
+  },
+  "defaultTitle": {
+    "message": "DevTools Enabler aktivieren/deaktivieren"
+  },
+  "titleActive": {
+    "message": "Wiederherstellung auf dieser Website aktiv"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "Letzte Versuche:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "Die Wiederherstellung ist deaktiviert.<br>Aktivieren Sie sie oben, um Blockaden auf dieser Website zu überwachen und zu verhindern."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "Warten auf den ersten Blockierversuch..."
+  },
+  "popupRefreshWarning": {
+    "message": "Aktualisieren Sie die Seite (F5), um das ursprüngliche Verhalten der Website wiederherzustellen."
+  },
+  "eventContextMenu": {
+    "message": "Versuch, den Rechtsklick zu blockieren, abgelehnt"
+  },
+  "eventKeyDown": {
+    "message": "Versuch, F12 zu blockieren, abgelehnt"
+  },
+  "eventCopy": {
+    "message": "Versuch, das Kopieren zu blockieren, abgelehnt"
+  },
+  "eventGeneric": {
+    "message": "Blockierversuch abgelehnt ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "Ereignis: contextmenu\nAbgefangene Methode: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "Ereignis: keydown (F12 / Ctrl+Shift+I)\nAbgefangene Methode: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "Ereignis: $EVENT$\nAbgefangen: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}

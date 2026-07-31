@@ -1,14 +1,69 @@
 {
   "extensionDescription": {
-    "message": "वेबसाइटों को DevTools और अन्य डेवलपर टूल ब्लॉक करने से रोकता है।"
+    "message": "वेबसाइटों को DevTools और अन्य डेवलपर टूल को ब्लॉक करने से रोकता है।"
   },
   "defaultTitle": {
     "message": "DevTools Enabler सक्षम/अक्षम करें"
   },
   "titleActive": {
-    "message": "DevTools Enabler: सक्षम (अक्षम करने के लिए क्लिक करें)"
+    "message": "इस साइट पर बहाली सक्रिय है"
   },
   "titleInactive": {
-    "message": "DevTools Enabler: अक्षम (सक्षम करने के लिए क्लिक करें)"
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "हाल के प्रयास:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "बहाली अक्षम है।<br>इस साइट पर ब्लॉक की निगरानी और रोकथाम के लिए इसे ऊपर चालू करें।"
+  },
+  "popupEmptyLogWaiting": {
+    "message": "पहले ब्लॉक प्रयास की प्रतीक्षा कर रहा है..."
+  },
+  "popupRefreshWarning": {
+    "message": "साइट के मूल व्यवहार को पुनर्स्थापित करने के लिए पृष्ठ (F5) को रीफ्रेश करें।"
+  },
+  "eventContextMenu": {
+    "message": "राइट-क्लिक ब्लॉक करने का प्रयास अस्वीकृत"
+  },
+  "eventKeyDown": {
+    "message": "F12 ब्लॉक करने का प्रयास अस्वीकृत"
+  },
+  "eventCopy": {
+    "message": "कॉपी ब्लॉक करने का प्रयास अस्वीकृत"
+  },
+  "eventGeneric": {
+    "message": "ब्लॉक करने का प्रयास अस्वीकृत ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "इवेंट: contextmenu\nरोकी गई विधि: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "इवेंट: keydown (F12 / Ctrl+Shift+I)\nरोकी गई विधि: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "इवेंट: $EVENT$\nरोका गया: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
   }
 }

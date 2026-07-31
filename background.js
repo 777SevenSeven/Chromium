@@ -27,7 +27,7 @@ function isSupportedPage(url) {
 
 function setVisualState(tabId, isOn) {
   const iconPrefix = isOn ? "IconeON" : "IconeOFF";
-  const titleText = isOn ? "Restauração ativa neste site" : "DevTools Enabler";
+  const titleText = isOn ? chrome.i18n.getMessage("titleActive") : chrome.i18n.getMessage("titleInactive");
   chrome.action.setIcon({
     path: {
       "16": `src/icons/${iconPrefix}-16.png`,
@@ -87,16 +87,6 @@ async function clearTabLogs(tabId) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.action === "FINISH_ONBOARDING") {
-    chrome.storage.local.set({ hasCompletedOnboarding: true });
-    if (message.tabId && message.hostname) {
-      setDomainState(message.hostname, true).then(() => {
-        chrome.tabs.reload(message.tabId); // Reload aplica a injeção
-      });
-    }
-    return;
-  }
-
   if (message.action === "LOG_ACTIVITY") {
     if (sender.tab) {
       addTabLog(sender.tab.id, {

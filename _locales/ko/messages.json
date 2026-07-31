@@ -1,0 +1,69 @@
+{
+  "extensionDescription": {
+    "message": "웹사이트가 DevTools 및 기타 개발자 도구를 차단하는 것을 방지합니다."
+  },
+  "defaultTitle": {
+    "message": "DevTools Enabler 활성화/비활성화"
+  },
+  "titleActive": {
+    "message": "이 사이트에서 복원이 활성화됨"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler"
+  },
+  "appName": {
+    "message": "DevTools Enabler"
+  },
+  "appSubtitle": {
+    "message": "Developer Tools"
+  },
+  "popupToggleOff": {
+    "message": "OFF"
+  },
+  "popupToggleOn": {
+    "message": "ON"
+  },
+  "popupLogTitle": {
+    "message": "최근 시도:"
+  },
+  "popupEmptyLogDisabled": {
+    "message": "복원이 비활성화되었습니다.<br>이 사이트에서의 차단을 모니터링하고 방지하려면 위에서 ON으로 켜십시오."
+  },
+  "popupEmptyLogWaiting": {
+    "message": "첫 번째 차단 시도를 기다리는 중..."
+  },
+  "popupRefreshWarning": {
+    "message": "사이트의 원래 동작을 복원하려면 페이지(F5)를 새로 고치십시오."
+  },
+  "eventContextMenu": {
+    "message": "마우스 오른쪽 버튼 차단 시도가 거부됨"
+  },
+  "eventKeyDown": {
+    "message": "F12 차단 시도가 거부됨"
+  },
+  "eventCopy": {
+    "message": "복사 차단 시도가 거부됨"
+  },
+  "eventGeneric": {
+    "message": "차단 시도가 거부됨 ($EVENT$)",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltipContextMenu": {
+    "message": "이벤트: contextmenu\n가로챈 메서드: event.preventDefault()"
+  },
+  "tooltipKeyDown": {
+    "message": "이벤트: keydown (F12 / Ctrl+Shift+I)\n가로챈 메서드: event.preventDefault()"
+  },
+  "tooltipGeneric": {
+    "message": "이벤트: $EVENT$\n가로채짐: preventDefault()",
+    "placeholders": {
+      "EVENT": {
+        "content": "$1"
+      }
+    }
+  }
+}
