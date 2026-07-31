@@ -1,13 +1,33 @@
 // =========================================================================
-// BACKGROUND.JS - V7.2 (Blindagem Definitiva com Reload no OFF)
+// BACKGROUND.JS - V8.5 (Preferência Contextual Persistente)
 // =========================================================================
-const version = "1.3";
-let activeTabs = {};
+
+console.log("DevTools Enabler carregou");
+console.log({
+    chrome: typeof chrome !== 'undefined' ? chrome : 'undefined',
+    runtime: typeof chrome !== 'undefined' ? chrome.runtime : 'undefined',
+    onMessage: typeof chrome !== 'undefined' && chrome.runtime ? chrome.runtime.onMessage : 'undefined'
+});
+
+function isSupportedPage(url) {
+  if (!url) return false;
+  const unsupportedPrefixes = [
+    'chrome://',
+    'chrome-extension://',
+    'edge://',
+    'about:',
+    'https://chrome.google.com/webstore',
+    'https://addons.mozilla.org'
+  ];
+  for (const prefix of unsupportedPrefixes) {
+    if (url.startsWith(prefix)) return false;
+  }
+  return true;
+}
 
 function setVisualState(tabId, isOn) {
-  const state = isOn ? "ON" : "OFF";
   const iconPrefix = isOn ? "IconeON" : "IconeOFF";
-  
+  const titleText = isOn ? "Restauração ativa neste site" : "DevTools Enabler";
   chrome.action.setIcon({
     path: {
       "16": `src/icons/${iconPrefix}-16.png`,
@@ -17,85 +37,158 @@ function setVisualState(tabId, isOn) {
     },
     tabId: tabId
   });
-  
-  const titleKey = isOn ? "titleActive" : "titleInactive";
-  chrome.action.setTitle({ title: chrome.i18n.getMessage(titleKey), tabId: tabId });
-  chrome.action.setBadgeText({ text: "", tabId: tabId });
+  chrome.action.setTitle({ title: titleText, tabId: tabId });
 }
 
-// 1. Monitora a aba para reinjetar a blindagem NO LOADING (Apenas se estiver ON)
-chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
-  if (activeTabs[tabId]) {
-    setVisualState(tabId, true);
+// Retorna se o domínio está ativado
+async function isDomainEnabled(hostname) {
+  if (!hostname) return false;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('enabledSites');
+  const enabledSites = data.enabledSites || {};
+  return !!enabledSites[hostname];
+}
 
-    if (changeInfo.status === 'loading') {
-      try {
-        await chrome.scripting.executeScript({
-          target: { tabId: tabId },
-          files: ["inject.js"],
-          world: "MAIN",
-          injectImmediately: true
+// Salva preferência do domínio
+async function setDomainState(hostname, isEnabled) {
+  if (!hostname) return;
+  hostname = hostname.replace(/^www\./, "");
+  const data = await chrome.storage.local.get('enabledSites');
+  const enabledSites = data.enabledSites || {};
+  if (isEnabled) {
+    enabledSites[hostname] = true;
+  } else {
+    delete enabledSites[hostname];
+  }
+  await chrome.storage.local.set({ enabledSites });
+}
+
+// Logs continuam sendo gerenciados por sessão/aba
+async function getTabLogs(tabId) {
+  const data = await chrome.storage.session.get('tabLogs');
+  const tabLogs = data.tabLogs || {};
+  return tabLogs[tabId] || [];
+}
+
+async function addTabLog(tabId, logEntry) {
+  const data = await chrome.storage.session.get('tabLogs');
+  const tabLogs = data.tabLogs || {};
+  if (!tabLogs[tabId]) tabLogs[tabId] = [];
+  tabLogs[tabId].push(logEntry);
+  if (tabLogs[tabId].length > 50) tabLogs[tabId].shift(); // Limite de 50
+  await chrome.storage.session.set({ tabLogs });
+}
+
+async function clearTabLogs(tabId) {
+  const data = await chrome.storage.session.get('tabLogs');
+  const tabLogs = data.tabLogs || {};
+  delete tabLogs[tabId];
+  await chrome.storage.session.set({ tabLogs });
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === "FINISH_ONBOARDING") {
+    chrome.storage.local.set({ hasCompletedOnboarding: true });
+    if (message.tabId && message.hostname) {
+      setDomainState(message.hostname, true).then(() => {
+        chrome.tabs.reload(message.tabId); // Reload aplica a injeção
+      });
+    }
+    return;
+  }
+
+  if (message.action === "LOG_ACTIVITY") {
+    if (sender.tab) {
+      addTabLog(sender.tab.id, {
+        event: message.event,
+        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+      });
+    }
+    return;
+  }
+
+  if (message.action === "GET_STATE") {
+    isDomainEnabled(message.hostname).then(enabled => {
+      getTabLogs(message.tabId).then(logs => {
+        sendResponse({ enabled, logs });
+      });
+    });
+    return true; // Async
+  }
+
+  if (message.action === "TOGGLE_SITE") {
+    setDomainState(message.hostname, message.enabled).then(() => {
+      if (message.enabled) {
+        // Se ativou, recarrega para injetar no ambiente mais puro possível
+        chrome.tabs.reload(message.tabId, () => {
+          sendResponse({ success: true });
         });
-        console.log(`🟢 [Blindagem V7.2] Injetada com sucesso na aba ${tabId}.`);
-      } catch (err) {
-        console.error("Erro na injeção instantânea:", err);
+      } else {
+        // Se desativou, não recarrega (destrutivo). Apenas cancela a flag ativa e altera UI
+        setVisualState(message.tabId, false);
+        try {
+          chrome.scripting.executeScript({
+            target: { tabId: message.tabId },
+            world: "MAIN",
+            func: () => { window.__devtools_enabler_active = false; }
+          });
+        } catch (e) {}
+        sendResponse({ success: true });
       }
+    });
+    return true; // Async
+  }
+});
+
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  await clearTabLogs(tabId);
+});
+
+async function injectProtection(tabId) {
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ["isolated.js"],
+      world: "ISOLATED",
+      injectImmediately: true
+    });
+
+    await chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ["inject.js"],
+      world: "MAIN",
+      injectImmediately: true
+    });
+    console.log(`🟢 [V8.5] Restoration ativada na aba ${tabId}.`);
+  } catch (err) {
+    console.error("Erro na injeção V8.5:", err);
+  }
+}
+
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+  if (changeInfo.status === 'loading') {
+    if (!isSupportedPage(tab.url)) {
+      setVisualState(tabId, false);
+      return;
+    }
+    
+    try {
+      const urlObj = new URL(tab.url);
+      const enabled = await isDomainEnabled(urlObj.hostname);
+      
+      if (enabled) {
+        setVisualState(tabId, true);
+        await injectProtection(tabId);
+      } else {
+        setVisualState(tabId, false);
+      }
+    } catch(e) {
+      setVisualState(tabId, false);
     }
   }
 });
 
-// 2. Controle de Clique no Ícone (Ativar / Desativar)
-chrome.action.onClicked.addListener((tab) => {
-  const tabId = tab.id;
-  const debuggee = { tabId: tabId };
-
-  if (activeTabs[tabId]) {
-    // --- DESATIVAR (OFF) ---
-    chrome.debugger.detach(debuggee, () => {
-      delete activeTabs[tabId];
-      setVisualState(tabId, false);
-      console.log(`🔴 [V7.2] Debugger desanexado. Recarregando aba para limpar memória...`);
-      // ⚡ O SEGREDO: Recarrega a aba sem a extensão injetar nada. O site volta a bloquear o F12!
-      chrome.tabs.reload(tabId); 
-    });
-  } else {
-    // --- ATIVAR (ON) ---
-    chrome.debugger.attach(debuggee, version, () => {
-      if (chrome.runtime.lastError) {
-        console.error(chrome.runtime.lastError.message);
-        return;
-      }
-      activeTabs[tabId] = true;
-      setVisualState(tabId, true);
-      console.log(`🟢 [V7.2] Debugger anexado à aba ${tabId}.`);
-
-      chrome.debugger.sendCommand(debuggee, "Debugger.enable", {}, () => {
-        if (chrome.runtime.lastError) {
-          console.error(chrome.runtime.lastError.message);
-        } else {
-          setVisualState(tabId, true); 
-          chrome.tabs.reload(tabId); // Recarrega no ON para blindar no milissegundo zero!
-        }
-      });
-    });
-  }
-});
-
-// 3. Neutraliza loops anti-devtools dinâmicos
-chrome.debugger.onEvent.addListener((source, method, params) => {
-  if (method === "Debugger.paused") {
-    console.log("⚡ Loop anti-devtools neutralizado. Resumindo...");
-    chrome.debugger.sendCommand(source, "Debugger.resume");
-  }
-});
-
-// 4. Se o usuário clicar em 'Cancelar' na barra amarela do Chrome
-chrome.debugger.onDetach.addListener((source) => {
-  const tabId = source.tabId;
-  if (activeTabs[tabId]) {
-    delete activeTabs[tabId];
-    setVisualState(tabId, false);
-    console.log(`🔴 [V7.2] Debugger cancelado na barra. Recarregando...`);
-    chrome.tabs.reload(tabId);
-  }
+// Inicializa a limpeza de sessão ao instalar
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.storage.session.set({ tabLogs: {} });
 });

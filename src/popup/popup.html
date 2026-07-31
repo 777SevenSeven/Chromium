@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Enabler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="popup-header">
+    <h1>DevTools Enabler</h1>
+    <button id="toggle-site-btn" class="toggle off">OFF</button>
+  </header>
+  
+  <div class="main-container">
+    <div class="domain" id="domain-name">...</div>
+
+    <div class="log-container">
+      <div class="log-title">Tentativas recentes:</div>
+      <div id="activity-log">
+        <div class="empty-log">Nenhum bloqueio detectado.</div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

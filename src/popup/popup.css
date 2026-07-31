@@ -1,0 +1,136 @@
+:root {
+  --bg: #1a1a1e;
+  --bg-secondary: #25252b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #4CAF50;
+  --border: #334155;
+  --bg-btn: #475569;
+  --bg-btn-hover: #64748b;
+  --bg-btn-on: rgba(76, 175, 80, 0.2);
+  --border-btn-on: rgba(76, 175, 80, 0.4);
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.popup-header h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.toggle {
+  width: 58px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid #555;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.toggle.on {
+  background: #22c55e;
+  border-color: #16a34a;
+}
+
+.toggle.off {
+  background: transparent;
+}
+
+.domain {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: monospace;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.main-container {
+  padding: 16px;
+}
+
+.log-container {
+  margin-top: 16px;
+}
+
+.log-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.empty-log {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+  cursor: help;
+}
+
+.log-icon {
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.log-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--accent);
+}
+
+.log-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.log-text {
+  font-size: 12px;
+  color: #fff;
+}
+
+.log-time {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Tooltip (Progressive Disclosure) */
+.log-item[title] {
+  /* Tooltip nativo do navegador fará o trabalho de Progressive Disclosure */
+}

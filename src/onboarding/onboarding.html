@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bem-vindo ao DevTools Enabler</title>
+  <style>
+    :root {
+      --bg-color: #0b0c10;
+      --card-bg: #1f2833;
+      --text-main: #c5c6c7;
+      --text-highlight: #ffffff;
+      --accent: #45a29e;
+      --accent-hover: #66fcf1;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.05);
+      animation: fadeUp 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-highlight);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--accent);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .content {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .content p {
+      margin: 0 0 20px 0;
+    }
+    .content strong {
+      color: var(--text-highlight);
+    }
+    .features {
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+    .feature-icon {
+      color: var(--accent);
+      margin-right: 12px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .warning {
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+      font-size: 15px;
+      color: #a0a0a0;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background-color: var(--accent);
+      color: #0b0c10;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 252, 241, 0.2);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">DevTools Enabler</h1>
+      <p class="subtitle">Developer Tools</p>
+    </div>
+    
+    <div class="content">
+      <p><strong style="font-size: 20px;">Você está ativando a restauração neste site.</strong></p>
+      <p>A partir de agora, daremos prioridade ao comportamento nativo do navegador sobre scripts da página atual.</p>
+      
+      <div class="features">
+        <div class="feature-item">
+          <span class="feature-icon">✓</span>
+          <span><strong>Clique direito volta a funcionar</strong><br>Menus de contexto nativos sempre prevalecem.</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✓</span>
+          <span><strong>Atalhos de desenvolvedor são preservados</strong><br>O F12 e Inspecionar Elemento não podem ser barrados.</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✓</span>
+          <span><strong>Bloqueios de interface são ignorados</strong><br>Sem bloqueios chatos de seleção de texto e cópia.</span>
+        </div>
+      </div>
+      
+      <div class="warning" style="margin-bottom: 24px;">
+        Ao ligar a extensão, algumas funcionalidades customizadas do site (como menus próprios) podem parar de funcionar.
+      </div>
+
+      <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 8px; margin-bottom: 32px; border: 1px solid rgba(255,255,255,0.05);">
+        <h4 style="margin: 0 0 8px 0; color: var(--text-highlight); font-size: 15px;">Decisão por domínio</h4>
+        <p style="margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.5;">O DevTools Enabler memorizará que este domínio precisa de restauração e vai injetá-la de forma automática daqui pra frente.</p>
+      </div>
+      
+      <button class="btn" id="btn-activate">Entendi, ativar restauração</button>
+    </div>
+  </div>
+  <script src="onboarding.js"></script>
+</body>
+</html>
