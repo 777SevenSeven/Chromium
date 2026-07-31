@@ -1,0 +1,14 @@
+{
+  "extensionDescription": {
+    "message": "वेबसाइटों को DevTools और अन्य डेवलपर टूल ब्लॉक करने से रोकता है।"
+  },
+  "defaultTitle": {
+    "message": "DevTools Enabler सक्षम/अक्षम करें"
+  },
+  "titleActive": {
+    "message": "DevTools Enabler: सक्षम (अक्षम करने के लिए क्लिक करें)"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler: अक्षम (सक्षम करने के लिए क्लिक करें)"
+  }
+}

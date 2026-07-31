@@ -1,0 +1,14 @@
+{
+  "extensionDescription": {
+    "message": "Impede que sites bloqueiem o DevTools e outras ferramentas de desenvolvedor."
+  },
+  "defaultTitle": {
+    "message": "Ativar/Desativar DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "DevTools Enabler: ATIVADO (Clique para desativar)"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler: DESATIVADO (Clique para ativar)"
+  }
+}

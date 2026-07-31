@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "DevTools Enabler",
+  "short_name": "Dev Enable",
+  "version": "7.5",
+  "default_locale": "pt_BR",
+  "description": "__MSG_extensionDescription__",
+  "author": "André Queiroz",
+  "permissions": [
+    "scripting",
+    "debugger",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "__MSG_defaultTitle__",
+    "default_icon": {
+      "16": "src/icons/IconeOFF-16.png",
+      "32": "src/icons/IconeOFF-32.png",
+      "48": "src/icons/IconeOFF-48.png",
+      "128": "src/icons/IconeOFF-128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "extensionDescription": {
+    "message": "Prevents websites from blocking DevTools and developer tools."
+  },
+  "defaultTitle": {
+    "message": "Enable/Disable DevTools Enabler"
+  },
+  "titleActive": {
+    "message": "DevTools Enabler: ENABLED (Click to disable)"
+  },
+  "titleInactive": {
+    "message": "DevTools Enabler: DISABLED (Click to enable)"
+  }
+}
